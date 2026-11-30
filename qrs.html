@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechXtract Society - QR Code Directory</title>
+    <meta name="description" content="QR Codes for all TechXtract society members smart ID cards.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f0ff' stroke-width='2'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #06080d;
+            color: #e2e8f0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            padding: 40px 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.1);
+            color: #00f0ff;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 999px;
+            padding: 4px 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        h1 {
+            font-size: 2.2rem;
+            color: #ffffff;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+        p.subtitle {
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .nav-links a {
+            color: #00f0ff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-bottom: 1px dashed rgba(0, 240, 255, 0.4);
+            padding-bottom: 2px;
+        }
+        .nav-links a:hover {
+            color: #ffffff;
+            border-bottom-color: #ffffff;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .stat-badge {
+            background: #111827;
+            border: 1px solid #1f2937;
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+        .search-box {
+            margin: 24px auto;
+            max-width: 550px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 1rem;
+            background: #111827;
+            border: 1px solid #374151;
+            border-radius: 8px;
+            color: #ffffff;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-box input:focus {
+            border-color: #00f0ff;
+            box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15);
+        }
+        .qr-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+        .qr-card {
+            background: #0d121d;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .qr-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 240, 255, 0.4);
+        }
+        .qr-preview-box {
+            background: #ffffff;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qr-image {
+            width: 150px;
+            height: 150px;
+            display: block;
+        }
+        .qr-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        .qr-file {
+            font-size: 0.75rem;
+            color: #64748b;
+            font-family: monospace;
+            margin-bottom: 14px;
+            word-break: break-all;
+        }
+        .qr-actions {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+            margin-top: auto;
+        }
+        .action-btn {
+            flex: 1;
+            padding: 8px 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 6px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .btn-view {
+            background: rgba(0, 240, 255, 0.12);
+            color: #00f0ff;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+        }
+        .btn-view:hover {
+            background: rgba(0, 240, 255, 0.25);
+            color: #ffffff;
+        }
+        .btn-download {
+            background: #1e293b;
+            color: #94a3b8;
+            border: 1px solid #334155;
+        }
+        .btn-download:hover {
+            background: #334155;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span class="badge">TechXtract Hub</span>
+        <h1>ID Card QR Code Directory</h1>
+        <p class="subtitle">Scannable QR codes for all member smart ID cards</p>
+        <div class="nav-links">
+            <a href="index.html">&larr; Return to Member Directory</a>
+        </div>
+        <div class="stats-bar">
+            <span class="stat-badge">Total QRs Available: 121</span>
+            <span class="stat-badge">Print Standard: 2.0 &times; 2.0 cm</span>
+        </div>
+    </header>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search member by name or filename..." onkeyup="filterQRs()">
+    </div>
+
+    <div class="qr-grid" id="qrContainer">
+
+        <div class="qr-card" data-search="aditya singh chauhan aditya_singh_chauhan.png">
+            <div class="qr-preview-box">
+                <img src="QRs/Aditya_Singh_Chauhan.png" alt="QR code for Aditya Singh Chauhan" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Aditya Singh Chauhan</h3>
+            <p class="qr-file">Aditya_Singh_Chauhan.png</p>
+            <div class="qr-actions">
+                <a href="Members/Aditya_Singh_Chauhan.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/Aditya_Singh_Chauhan.png" download="Aditya_Singh_Chauhan.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="aryan jain aryan_jain.png">
+            <div class="qr-preview-box">
+                <img src="QRs/Aryan_Jain.png" alt="QR code for Aryan Jain" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Aryan Jain</h3>
+            <p class="qr-file">Aryan_Jain.png</p>
+            <div class="qr-actions">
+                <a href="Members/Aryan_Jain.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/Aryan_Jain.png" download="Aryan_Jain.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="dhriti dhriti.png">
+            <div class="qr-preview-box">
+                <img src="QRs/Dhriti.png" alt="QR code for Dhriti" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Dhriti</h3>
+            <p class="qr-file">Dhriti.png</p>
+            <div class="qr-actions">
+                <a href="Members/Dhriti.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/Dhriti.png" download="Dhriti.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="jiya kumari jiya_kumari.png">
+            <div class="qr-preview-box">
+                <img src="QRs/Jiya_Kumari.png" alt="QR code for Jiya Kumari" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Jiya Kumari</h3>
+            <p class="qr-file">Jiya_Kumari.png</p>
+            <div class="qr-actions">
+                <a href="Members/Jiya_Kumari.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/Jiya_Kumari.png" download="Jiya_Kumari.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="kushagra chhabra kushagra_chhabra.png">
+            <div class="qr-preview-box">
+                <img src="QRs/Kushagra_Chhabra.png" alt="QR code for Kushagra Chhabra" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Kushagra Chhabra</h3>
+            <p class="qr-file">Kushagra_Chhabra.png</p>
+            <div class="qr-actions">
+                <a href="Members/Kushagra_Chhabra.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/Kushagra_Chhabra.png" download="Kushagra_Chhabra.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="shoham goyal shoham_goyal.png">
+            <div class="qr-preview-box">
+                <img src="QRs/Shoham_Goyal.png" alt="QR code for Shoham Goyal" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Shoham Goyal</h3>
+            <p class="qr-file">Shoham_Goyal.png</p>
+            <div class="qr-actions">
+                <a href="Members/Shoham_Goyal.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/Shoham_Goyal.png" download="Shoham_Goyal.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="sachin gautam txt_gnrl_secr_sachin_gautam.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_GNRL_SECR_Sachin_Gautam.png" alt="QR code for Sachin Gautam" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Sachin Gautam</h3>
+            <p class="qr-file">TXT_GNRL_SECR_Sachin_Gautam.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_GNRL_SECR_Sachin_Gautam.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_GNRL_SECR_Sachin_Gautam.png" download="TXT_GNRL_SECR_Sachin_Gautam.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="aman suhag txt_gp_003_aman_suhag.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_GP_003_Aman_Suhag.png" alt="QR code for Aman Suhag" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Aman Suhag</h3>
+            <p class="qr-file">TXT_GP_003_Aman_Suhag.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_GP_003_Aman_Suhag.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_GP_003_Aman_Suhag.png" download="TXT_GP_003_Aman_Suhag.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="anjali jha txt_gp_004_anjali_jha.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_GP_004_Anjali_Jha.png" alt="QR code for Anjali Jha" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Anjali Jha</h3>
+            <p class="qr-file">TXT_GP_004_Anjali_Jha.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_GP_004_Anjali_Jha.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_GP_004_Anjali_Jha.png" download="TXT_GP_004_Anjali_Jha.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="ashish txt_gp_005_ashish.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_GP_005_Ashish.png" alt="QR code for Ashish" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Ashish</h3>
+            <p class="qr-file">TXT_GP_005_Ashish.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_GP_005_Ashish.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_GP_005_Ashish.png" download="TXT_GP_005_Ashish.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="bhavya txt_gp_006_bhavya.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_GP_006_Bhavya.png" alt="QR code for Bhavya" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Bhavya</h3>
+            <p class="qr-file">TXT_GP_006_Bhavya.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_GP_006_Bhavya.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_GP_006_Bhavya.png" download="TXT_GP_006_Bhavya.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="devesh maan txt_gp_007_devesh_maan.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_GP_007_Devesh_Maan.png" alt="QR code for Devesh Maan" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Devesh Maan</h3>
+            <p class="qr-file">TXT_GP_007_Devesh_Maan.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_GP_007_Devesh_Maan.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_GP_007_Devesh_Maan.png" download="TXT_GP_007_Devesh_Maan.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="dhairya txt_gp_008_dhairya.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_GP_008_Dhairya.png" alt="QR code for Dhairya" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Dhairya</h3>
+            <p class="qr-file">TXT_GP_008_Dhairya.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_GP_008_Dhairya.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_GP_008_Dhairya.png" download="TXT_GP_008_Dhairya.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="divyanshu txt_gp_009_divyanshu.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_GP_009_Divyanshu.png" alt="QR code for Divyanshu" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Divyanshu</h3>
+            <p class="qr-file">TXT_GP_009_Divyanshu.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_GP_009_Divyanshu.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_GP_009_Divyanshu.png" download="TXT_GP_009_Divyanshu.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="sarthak gupta txt_gp_010_sarthak_gupta.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_GP_010_Sarthak_Gupta.png" alt="QR code for Sarthak Gupta" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Sarthak Gupta</h3>
+            <p class="qr-file">TXT_GP_010_Sarthak_Gupta.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_GP_010_Sarthak_Gupta.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_GP_010_Sarthak_Gupta.png" download="TXT_GP_010_Sarthak_Gupta.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="parth agarwal txt_gp_011_parth_agarwal.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_GP_011_Parth_Agarwal.png" alt="QR code for Parth Agarwal" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Parth Agarwal</h3>
+            <p class="qr-file">TXT_GP_011_Parth_Agarwal.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_GP_011_Parth_Agarwal.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_GP_011_Parth_Agarwal.png" download="TXT_GP_011_Parth_Agarwal.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="raghvendra singh txt_gp_012_raghvendra_singh.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_GP_012_Raghvendra_Singh.png" alt="QR code for Raghvendra Singh" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Raghvendra Singh</h3>
+            <p class="qr-file">TXT_GP_012_Raghvendra_Singh.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_GP_012_Raghvendra_Singh.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_GP_012_Raghvendra_Singh.png" download="TXT_GP_012_Raghvendra_Singh.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="vansh malhotra txt_gp_014_vansh_malhotra.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_GP_014_Vansh_Malhotra.png" alt="QR code for Vansh Malhotra" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Vansh Malhotra</h3>
+            <p class="qr-file">TXT_GP_014_Vansh_Malhotra.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_GP_014_Vansh_Malhotra.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_GP_014_Vansh_Malhotra.png" download="TXT_GP_014_Vansh_Malhotra.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="saksham sonker txt_gp_01_saksham_sonker.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_GP_01_Saksham_Sonker.png" alt="QR code for Saksham Sonker" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Saksham Sonker</h3>
+            <p class="qr-file">TXT_GP_01_Saksham_Sonker.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_GP_01_Saksham_Sonker.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_GP_01_Saksham_Sonker.png" download="TXT_GP_01_Saksham_Sonker.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="taanush txt_gp_02_taanush.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_GP_02_Taanush.png" alt="QR code for Taanush" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Taanush</h3>
+            <p class="qr-file">TXT_GP_02_Taanush.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_GP_02_Taanush.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_GP_02_Taanush.png" download="TXT_GP_02_Taanush.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="rashi txt_ot_0010_rashi.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_OT_0010_Rashi.png" alt="QR code for Rashi" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Rashi</h3>
+            <p class="qr-file">TXT_OT_0010_Rashi.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_OT_0010_Rashi.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_OT_0010_Rashi.png" download="TXT_OT_0010_Rashi.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="ryan prince txt_ot_0011_ryan_prince.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_OT_0011_Ryan_Prince.png" alt="QR code for Ryan Prince" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Ryan Prince</h3>
+            <p class="qr-file">TXT_OT_0011_Ryan_Prince.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_OT_0011_Ryan_Prince.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_OT_0011_Ryan_Prince.png" download="TXT_OT_0011_Ryan_Prince.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="shubham txt_ot_0012_shubham.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_OT_0012_Shubham.png" alt="QR code for Shubham" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Shubham</h3>
+            <p class="qr-file">TXT_OT_0012_Shubham.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_OT_0012_Shubham.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_OT_0012_Shubham.png" download="TXT_OT_0012_Shubham.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="vedansh sharma txt_ot_0013_vedansh_sharma.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_OT_0013_Vedansh_Sharma.png" alt="QR code for Vedansh Sharma" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Vedansh Sharma</h3>
+            <p class="qr-file">TXT_OT_0013_Vedansh_Sharma.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_OT_0013_Vedansh_Sharma.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_OT_0013_Vedansh_Sharma.png" download="TXT_OT_0013_Vedansh_Sharma.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="vansh jethwani txt_ot_0014_vansh_jethwani.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_OT_0014_Vansh_Jethwani.png" alt="QR code for Vansh Jethwani" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Vansh Jethwani</h3>
+            <p class="qr-file">TXT_OT_0014_Vansh_Jethwani.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_OT_0014_Vansh_Jethwani.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_OT_0014_Vansh_Jethwani.png" download="TXT_OT_0014_Vansh_Jethwani.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="gaurisha bhatia txt_ot_0015_gaurisha_bhatia.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_OT_0015_Gaurisha_Bhatia.png" alt="QR code for Gaurisha Bhatia" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Gaurisha Bhatia</h3>
+            <p class="qr-file">TXT_OT_0015_Gaurisha_Bhatia.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_OT_0015_Gaurisha_Bhatia.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_OT_0015_Gaurisha_Bhatia.png" download="TXT_OT_0015_Gaurisha_Bhatia.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="goyam jain garg txt_ot_003_goyam_jain_garg.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_OT_003_Goyam_Jain_Garg.png" alt="QR code for Goyam Jain Garg" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Goyam Jain Garg</h3>
+            <p class="qr-file">TXT_OT_003_Goyam_Jain_Garg.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_OT_003_Goyam_Jain_Garg.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_OT_003_Goyam_Jain_Garg.png" download="TXT_OT_003_Goyam_Jain_Garg.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="aadit parti txt_ot_004_aadit_parti.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_OT_004_Aadit_Parti.png" alt="QR code for Aadit Parti" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Aadit Parti</h3>
+            <p class="qr-file">TXT_OT_004_Aadit_Parti.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_OT_004_Aadit_Parti.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_OT_004_Aadit_Parti.png" download="TXT_OT_004_Aadit_Parti.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="ayush prakash txt_ot_005_ayush_prakash.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_OT_005_Ayush_Prakash.png" alt="QR code for Ayush Prakash" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Ayush Prakash</h3>
+            <p class="qr-file">TXT_OT_005_Ayush_Prakash.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_OT_005_Ayush_Prakash.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_OT_005_Ayush_Prakash.png" download="TXT_OT_005_Ayush_Prakash.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="avika makol txt_ot_006_avika_makol.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_OT_006_Avika_Makol.png" alt="QR code for Avika Makol" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Avika Makol</h3>
+            <p class="qr-file">TXT_OT_006_Avika_Makol.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_OT_006_Avika_Makol.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_OT_006_Avika_Makol.png" download="TXT_OT_006_Avika_Makol.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="harshita agarwal txt_ot_007_harshita_agarwal.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_OT_007_Harshita_Agarwal.png" alt="QR code for Harshita Agarwal" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Harshita Agarwal</h3>
+            <p class="qr-file">TXT_OT_007_Harshita_Agarwal.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_OT_007_Harshita_Agarwal.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_OT_007_Harshita_Agarwal.png" download="TXT_OT_007_Harshita_Agarwal.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="kirti gupta txt_ot_008_kirti_gupta.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_OT_008_Kirti_Gupta.png" alt="QR code for Kirti Gupta" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Kirti Gupta</h3>
+            <p class="qr-file">TXT_OT_008_Kirti_Gupta.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_OT_008_Kirti_Gupta.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_OT_008_Kirti_Gupta.png" download="TXT_OT_008_Kirti_Gupta.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="palak kumar txt_ot_009_palak_kumar.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_OT_009_Palak_Kumar.png" alt="QR code for Palak Kumar" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Palak Kumar</h3>
+            <p class="qr-file">TXT_OT_009_Palak_Kumar.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_OT_009_Palak_Kumar.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_OT_009_Palak_Kumar.png" download="TXT_OT_009_Palak_Kumar.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="aditya bansal txt_ot_01_aditya_bansal.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_OT_01_Aditya_Bansal.png" alt="QR code for Aditya Bansal" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Aditya Bansal</h3>
+            <p class="qr-file">TXT_OT_01_Aditya_Bansal.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_OT_01_Aditya_Bansal.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_OT_01_Aditya_Bansal.png" download="TXT_OT_01_Aditya_Bansal.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="ayush txt_ot_02_ayush.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_OT_02_Ayush.png" alt="QR code for Ayush" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Ayush</h3>
+            <p class="qr-file">TXT_OT_02_Ayush.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_OT_02_Ayush.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_OT_02_Ayush.png" download="TXT_OT_02_Ayush.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="rohan txt_ot_03_rohan.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_OT_03_Rohan.png" alt="QR code for Rohan" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Rohan</h3>
+            <p class="qr-file">TXT_OT_03_Rohan.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_OT_03_Rohan.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_OT_03_Rohan.png" download="TXT_OT_03_Rohan.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="tyagi txt_president_hitesh_tyagi.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PRESIDENT_HITESH_TYAGI.png" alt="QR code for TYAGI" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">TYAGI</h3>
+            <p class="qr-file">TXT_PRESIDENT_HITESH_TYAGI.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PRESIDENT_HITESH_TYAGI.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PRESIDENT_HITESH_TYAGI.png" download="TXT_PRESIDENT_HITESH_TYAGI.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="nalin kumar sharma txt_pr_0010_nalin_kumar_sharma.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_0010_Nalin_Kumar_Sharma.png" alt="QR code for Nalin Kumar Sharma" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Nalin Kumar Sharma</h3>
+            <p class="qr-file">TXT_PR_0010_Nalin_Kumar_Sharma.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_0010_Nalin_Kumar_Sharma.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_0010_Nalin_Kumar_Sharma.png" download="TXT_PR_0010_Nalin_Kumar_Sharma.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="nilesh sharma txt_pr_0012_nilesh_sharma.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_0012_Nilesh_Sharma.png" alt="QR code for Nilesh Sharma" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Nilesh Sharma</h3>
+            <p class="qr-file">TXT_PR_0012_Nilesh_Sharma.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_0012_Nilesh_Sharma.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_0012_Nilesh_Sharma.png" download="TXT_PR_0012_Nilesh_Sharma.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="pranay priyansh choudhary txt_pr_0013_pranay_priyansh_choudhary.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_0013_Pranay_Priyansh_Choudhary.png" alt="QR code for Pranay Priyansh Choudhary" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Pranay Priyansh Choudhary</h3>
+            <p class="qr-file">TXT_PR_0013_Pranay_Priyansh_Choudhary.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_0013_Pranay_Priyansh_Choudhary.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_0013_Pranay_Priyansh_Choudhary.png" download="TXT_PR_0013_Pranay_Priyansh_Choudhary.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="santdaya txt_pr_0014_santdaya.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_0014_Santdaya.png" alt="QR code for Santdaya" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Santdaya</h3>
+            <p class="qr-file">TXT_PR_0014_Santdaya.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_0014_Santdaya.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_0014_Santdaya.png" download="TXT_PR_0014_Santdaya.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="sara jain txt_pr_0015_sara_jain.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_0015_Sara_Jain.png" alt="QR code for Sara Jain" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Sara Jain</h3>
+            <p class="qr-file">TXT_PR_0015_Sara_Jain.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_0015_Sara_Jain.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_0015_Sara_Jain.png" download="TXT_PR_0015_Sara_Jain.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="shrut jain txt_pr_0016_shrut_jain.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_0016_Shrut_Jain.png" alt="QR code for Shrut Jain" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Shrut Jain</h3>
+            <p class="qr-file">TXT_PR_0016_Shrut_Jain.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_0016_Shrut_Jain.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_0016_Shrut_Jain.png" download="TXT_PR_0016_Shrut_Jain.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="sunaina aggarwal txt_pr_0017_sunaina_aggarwal.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_0017_Sunaina_Aggarwal.png" alt="QR code for Sunaina Aggarwal" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Sunaina Aggarwal</h3>
+            <p class="qr-file">TXT_PR_0017_Sunaina_Aggarwal.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_0017_Sunaina_Aggarwal.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_0017_Sunaina_Aggarwal.png" download="TXT_PR_0017_Sunaina_Aggarwal.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="tanishka manchanda txt_pr_0018_tanishka_manchanda.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_0018_Tanishka_Manchanda.png" alt="QR code for Tanishka Manchanda" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Tanishka Manchanda</h3>
+            <p class="qr-file">TXT_PR_0018_Tanishka_Manchanda.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_0018_Tanishka_Manchanda.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_0018_Tanishka_Manchanda.png" download="TXT_PR_0018_Tanishka_Manchanda.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="yash bajaj txt_pr_0019_yash_bajaj.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_0019_Yash_Bajaj.png" alt="QR code for Yash Bajaj" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Yash Bajaj</h3>
+            <p class="qr-file">TXT_PR_0019_Yash_Bajaj.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_0019_Yash_Bajaj.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_0019_Yash_Bajaj.png" download="TXT_PR_0019_Yash_Bajaj.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="sarthak txt_pr_0020_sarthak.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_0020_Sarthak.png" alt="QR code for Sarthak" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Sarthak</h3>
+            <p class="qr-file">TXT_PR_0020_Sarthak.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_0020_Sarthak.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_0020_Sarthak.png" download="TXT_PR_0020_Sarthak.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="aditya singh txt_pr_003_aditya_singh.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_003_Aditya_Singh.png" alt="QR code for Aditya Singh" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Aditya Singh</h3>
+            <p class="qr-file">TXT_PR_003_Aditya_Singh.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_003_Aditya_Singh.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_003_Aditya_Singh.png" download="TXT_PR_003_Aditya_Singh.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="arsh chauhan txt_pr_004_arsh_chauhan.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_004_Arsh_Chauhan.png" alt="QR code for Arsh Chauhan" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Arsh Chauhan</h3>
+            <p class="qr-file">TXT_PR_004_Arsh_Chauhan.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_004_Arsh_Chauhan.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_004_Arsh_Chauhan.png" download="TXT_PR_004_Arsh_Chauhan.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="chaitanya chhillar txt_pr_005_chaitanya_chhillar.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_005_Chaitanya_Chhillar.png" alt="QR code for Chaitanya Chhillar" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Chaitanya Chhillar</h3>
+            <p class="qr-file">TXT_PR_005_Chaitanya_Chhillar.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_005_Chaitanya_Chhillar.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_005_Chaitanya_Chhillar.png" download="TXT_PR_005_Chaitanya_Chhillar.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="dev raj txt_pr_006_dev_raj.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_006_Dev_Raj.png" alt="QR code for Dev Raj" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Dev Raj</h3>
+            <p class="qr-file">TXT_PR_006_Dev_Raj.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_006_Dev_Raj.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_006_Dev_Raj.png" download="TXT_PR_006_Dev_Raj.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="gaurav kumar jha txt_pr_007_gaurav_kumar_jha.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_007_Gaurav_Kumar_Jha.png" alt="QR code for Gaurav Kumar Jha" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Gaurav Kumar Jha</h3>
+            <p class="qr-file">TXT_PR_007_Gaurav_Kumar_Jha.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_007_Gaurav_Kumar_Jha.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_007_Gaurav_Kumar_Jha.png" download="TXT_PR_007_Gaurav_Kumar_Jha.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="jiya sharma txt_pr_008_jiya_sharma.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_008_Jiya_Sharma.png" alt="QR code for Jiya Sharma" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Jiya Sharma</h3>
+            <p class="qr-file">TXT_PR_008_Jiya_Sharma.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_008_Jiya_Sharma.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_008_Jiya_Sharma.png" download="TXT_PR_008_Jiya_Sharma.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="ishaan txt_pr_009_ishaan.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_009_Ishaan.png" alt="QR code for Ishaan" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Ishaan</h3>
+            <p class="qr-file">TXT_PR_009_Ishaan.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_009_Ishaan.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_009_Ishaan.png" download="TXT_PR_009_Ishaan.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="pratham jha txt_pr_011_pratham_jha.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_011_Pratham_Jha.png" alt="QR code for Pratham Jha" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Pratham Jha</h3>
+            <p class="qr-file">TXT_PR_011_Pratham_Jha.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_011_Pratham_Jha.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_011_Pratham_Jha.png" download="TXT_PR_011_Pratham_Jha.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="devesh txt_pr_01_devesh.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_01_Devesh.png" alt="QR code for Devesh" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Devesh</h3>
+            <p class="qr-file">TXT_PR_01_Devesh.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_01_Devesh.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_01_Devesh.png" download="TXT_PR_01_Devesh.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="jatin txt_pr_02_jatin.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_02_Jatin.png" alt="QR code for Jatin" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Jatin</h3>
+            <p class="qr-file">TXT_PR_02_Jatin.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_02_Jatin.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_02_Jatin.png" download="TXT_PR_02_Jatin.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="ashish txt_pr_03_ashish.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_PR_03_Ashish.png" alt="QR code for Ashish" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Ashish</h3>
+            <p class="qr-file">TXT_PR_03_Ashish.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_PR_03_Ashish.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_PR_03_Ashish.png" download="TXT_PR_03_Ashish.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="anand raj pathak txt_sm_003_anand_raj_pathak.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_SM_003_Anand_Raj_Pathak.png" alt="QR code for Anand Raj Pathak" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Anand Raj Pathak</h3>
+            <p class="qr-file">TXT_SM_003_Anand_Raj_Pathak.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_SM_003_Anand_Raj_Pathak.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_SM_003_Anand_Raj_Pathak.png" download="TXT_SM_003_Anand_Raj_Pathak.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="saksham txt_sm_004_saksham.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_SM_004_Saksham.png" alt="QR code for Saksham" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Saksham</h3>
+            <p class="qr-file">TXT_SM_004_Saksham.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_SM_004_Saksham.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_SM_004_Saksham.png" download="TXT_SM_004_Saksham.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="bhavuk gupta txt_sm_005_bhavuk_gupta.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_SM_005_Bhavuk_Gupta.png" alt="QR code for Bhavuk Gupta" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Bhavuk Gupta</h3>
+            <p class="qr-file">TXT_SM_005_Bhavuk_Gupta.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_SM_005_Bhavuk_Gupta.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_SM_005_Bhavuk_Gupta.png" download="TXT_SM_005_Bhavuk_Gupta.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="saksham jain txt_sm_006_saksham_jain.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_SM_006_Saksham_Jain.png" alt="QR code for Saksham Jain" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Saksham Jain</h3>
+            <p class="qr-file">TXT_SM_006_Saksham_Jain.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_SM_006_Saksham_Jain.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_SM_006_Saksham_Jain.png" download="TXT_SM_006_Saksham_Jain.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="kriti gautam txt_sm_007_kriti_gautam.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_SM_007_Kriti_Gautam.png" alt="QR code for Kriti Gautam" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Kriti Gautam</h3>
+            <p class="qr-file">TXT_SM_007_Kriti_Gautam.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_SM_007_Kriti_Gautam.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_SM_007_Kriti_Gautam.png" download="TXT_SM_007_Kriti_Gautam.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="shaurya singh txt_sm_008_shaurya_singh.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_SM_008_Shaurya_Singh.png" alt="QR code for Shaurya Singh" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Shaurya Singh</h3>
+            <p class="qr-file">TXT_SM_008_Shaurya_Singh.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_SM_008_Shaurya_Singh.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_SM_008_Shaurya_Singh.png" download="TXT_SM_008_Shaurya_Singh.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="rudra pratap txt_sm_009_rudra_pratap.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_SM_009_Rudra_Pratap.png" alt="QR code for Rudra Pratap" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Rudra Pratap</h3>
+            <p class="qr-file">TXT_SM_009_Rudra_Pratap.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_SM_009_Rudra_Pratap.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_SM_009_Rudra_Pratap.png" download="TXT_SM_009_Rudra_Pratap.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="yogesh bhatt txt_sm_010_yogesh_bhatt.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_SM_010_Yogesh_Bhatt.png" alt="QR code for Yogesh Bhatt" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Yogesh Bhatt</h3>
+            <p class="qr-file">TXT_SM_010_Yogesh_Bhatt.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_SM_010_Yogesh_Bhatt.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_SM_010_Yogesh_Bhatt.png" download="TXT_SM_010_Yogesh_Bhatt.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="tanuj kumar txt_sm_01_tanuj_kumar.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_SM_01_Tanuj_Kumar.png" alt="QR code for Tanuj Kumar" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Tanuj Kumar</h3>
+            <p class="qr-file">TXT_SM_01_Tanuj_Kumar.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_SM_01_Tanuj_Kumar.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_SM_01_Tanuj_Kumar.png" download="TXT_SM_01_Tanuj_Kumar.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="khushi tyagi txt_sm_02_khushi_tyagi.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_SM_02_Khushi_Tyagi.png" alt="QR code for Khushi Tyagi" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Khushi Tyagi</h3>
+            <p class="qr-file">TXT_SM_02_Khushi_Tyagi.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_SM_02_Khushi_Tyagi.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_SM_02_Khushi_Tyagi.png" download="TXT_SM_02_Khushi_Tyagi.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="aman txt_th_003_aman.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_003_Aman.png" alt="QR code for Aman" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Aman</h3>
+            <p class="qr-file">TXT_TH_003_Aman.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_003_Aman.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_003_Aman.png" download="TXT_TH_003_Aman.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="arpit parashar txt_th_004_arpit_parashar.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_004_Arpit_Parashar.png" alt="QR code for Arpit Parashar" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Arpit Parashar</h3>
+            <p class="qr-file">TXT_TH_004_Arpit_Parashar.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_004_Arpit_Parashar.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_004_Arpit_Parashar.png" download="TXT_TH_004_Arpit_Parashar.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="ishaan choudhary txt_th_005_ishaan_choudhary.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_005_Ishaan_Choudhary.png" alt="QR code for Ishaan Choudhary" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Ishaan Choudhary</h3>
+            <p class="qr-file">TXT_TH_005_Ishaan_Choudhary.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_005_Ishaan_Choudhary.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_005_Ishaan_Choudhary.png" download="TXT_TH_005_Ishaan_Choudhary.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="ishita garg txt_th_006_ishita_garg.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_006_Ishita_Garg.png" alt="QR code for Ishita Garg" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Ishita Garg</h3>
+            <p class="qr-file">TXT_TH_006_Ishita_Garg.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_006_Ishita_Garg.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_006_Ishita_Garg.png" download="TXT_TH_006_Ishita_Garg.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="ishitya aggarwal txt_th_007_ishitya_aggarwal.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_007_Ishitya_Aggarwal.png" alt="QR code for Ishitya Aggarwal" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Ishitya Aggarwal</h3>
+            <p class="qr-file">TXT_TH_007_Ishitya_Aggarwal.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_007_Ishitya_Aggarwal.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_007_Ishitya_Aggarwal.png" download="TXT_TH_007_Ishitya_Aggarwal.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="kaushik upadhyayula txt_th_008_kaushik_upadhyayula.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_008_Kaushik_Upadhyayula.png" alt="QR code for Kaushik Upadhyayula" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Kaushik Upadhyayula</h3>
+            <p class="qr-file">TXT_TH_008_Kaushik_Upadhyayula.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_008_Kaushik_Upadhyayula.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_008_Kaushik_Upadhyayula.png" download="TXT_TH_008_Kaushik_Upadhyayula.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="krish txt_th_009_krish.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_009_Krish.png" alt="QR code for Krish" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Krish</h3>
+            <p class="qr-file">TXT_TH_009_Krish.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_009_Krish.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_009_Krish.png" download="TXT_TH_009_Krish.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="kunal kapoor txt_th_010_kunal_kapoor.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_010_Kunal_Kapoor.png" alt="QR code for Kunal Kapoor" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Kunal Kapoor</h3>
+            <p class="qr-file">TXT_TH_010_Kunal_Kapoor.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_010_Kunal_Kapoor.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_010_Kunal_Kapoor.png" download="TXT_TH_010_Kunal_Kapoor.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="manya jain txt_th_011_manya_jain.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_011_Manya_Jain.png" alt="QR code for Manya Jain" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Manya Jain</h3>
+            <p class="qr-file">TXT_TH_011_Manya_Jain.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_011_Manya_Jain.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_011_Manya_Jain.png" download="TXT_TH_011_Manya_Jain.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="mudit bhatia txt_th_012_mudit_bhatia.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_012_Mudit_Bhatia.png" alt="QR code for Mudit Bhatia" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Mudit Bhatia</h3>
+            <p class="qr-file">TXT_TH_012_Mudit_Bhatia.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_012_Mudit_Bhatia.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_012_Mudit_Bhatia.png" download="TXT_TH_012_Mudit_Bhatia.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="navya jain txt_th_013_navya_jain.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_013_Navya_Jain.png" alt="QR code for Navya Jain" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Navya Jain</h3>
+            <p class="qr-file">TXT_TH_013_Navya_Jain.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_013_Navya_Jain.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_013_Navya_Jain.png" download="TXT_TH_013_Navya_Jain.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="prachi saluja txt_th_014_prachi_saluja.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_014_Prachi_Saluja.png" alt="QR code for Prachi Saluja" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Prachi Saluja</h3>
+            <p class="qr-file">TXT_TH_014_Prachi_Saluja.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_014_Prachi_Saluja.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_014_Prachi_Saluja.png" download="TXT_TH_014_Prachi_Saluja.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="saaransh txt_th_015_saaransh.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_015_Saaransh.png" alt="QR code for Saaransh" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Saaransh</h3>
+            <p class="qr-file">TXT_TH_015_Saaransh.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_015_Saaransh.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_015_Saaransh.png" download="TXT_TH_015_Saaransh.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="sanchit ramola txt_th_016_sanchit_ramola.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_016_Sanchit_Ramola.png" alt="QR code for Sanchit Ramola" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Sanchit Ramola</h3>
+            <p class="qr-file">TXT_TH_016_Sanchit_Ramola.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_016_Sanchit_Ramola.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_016_Sanchit_Ramola.png" download="TXT_TH_016_Sanchit_Ramola.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="vihaan goyal txt_th_017_vihaan_goyal.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_017_Vihaan_Goyal.png" alt="QR code for Vihaan Goyal" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Vihaan Goyal</h3>
+            <p class="qr-file">TXT_TH_017_Vihaan_Goyal.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_017_Vihaan_Goyal.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_017_Vihaan_Goyal.png" download="TXT_TH_017_Vihaan_Goyal.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="vinayak gupta txt_th_018_vinayak_gupta.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_018_Vinayak_Gupta.png" alt="QR code for Vinayak Gupta" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Vinayak Gupta</h3>
+            <p class="qr-file">TXT_TH_018_Vinayak_Gupta.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_018_Vinayak_Gupta.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_018_Vinayak_Gupta.png" download="TXT_TH_018_Vinayak_Gupta.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="aishi txt_th_01_aishi.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_01_Aishi.png" alt="QR code for Aishi" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Aishi</h3>
+            <p class="qr-file">TXT_TH_01_Aishi.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_01_Aishi.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_01_Aishi.png" download="TXT_TH_01_Aishi.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="ayush mittal txt_th_02_ayush_mittal.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_02_Ayush_Mittal.png" alt="QR code for Ayush Mittal" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Ayush Mittal</h3>
+            <p class="qr-file">TXT_TH_02_Ayush_Mittal.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_02_Ayush_Mittal.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_02_Ayush_Mittal.png" download="TXT_TH_02_Ayush_Mittal.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="aarush chugh txt_th_a_002_aarush_chugh.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_A_002_Aarush_Chugh.png" alt="QR code for Aarush Chugh" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Aarush Chugh</h3>
+            <p class="qr-file">TXT_TH_A_002_Aarush_Chugh.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_A_002_Aarush_Chugh.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_A_002_Aarush_Chugh.png" download="TXT_TH_A_002_Aarush_Chugh.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="amar gupta txt_th_a_003_amar_gupta.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_A_003_Amar_Gupta.png" alt="QR code for Amar Gupta" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Amar Gupta</h3>
+            <p class="qr-file">TXT_TH_A_003_Amar_Gupta.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_A_003_Amar_Gupta.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_A_003_Amar_Gupta.png" download="TXT_TH_A_003_Amar_Gupta.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="aryan bansal txt_th_a_004_aryan_bansal.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_A_004_Aryan_Bansal.png" alt="QR code for Aryan Bansal" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Aryan Bansal</h3>
+            <p class="qr-file">TXT_TH_A_004_Aryan_Bansal.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_A_004_Aryan_Bansal.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_A_004_Aryan_Bansal.png" download="TXT_TH_A_004_Aryan_Bansal.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="bhumik chhatwal txt_th_a_005_bhumik_chhatwal.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_A_005_Bhumik_Chhatwal.png" alt="QR code for Bhumik Chhatwal" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Bhumik Chhatwal</h3>
+            <p class="qr-file">TXT_TH_A_005_Bhumik_Chhatwal.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_A_005_Bhumik_Chhatwal.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_A_005_Bhumik_Chhatwal.png" download="TXT_TH_A_005_Bhumik_Chhatwal.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="krishna txt_th_a_006_krishna.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_A_006_Krishna.png" alt="QR code for Krishna" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Krishna</h3>
+            <p class="qr-file">TXT_TH_A_006_Krishna.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_A_006_Krishna.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_A_006_Krishna.png" download="TXT_TH_A_006_Krishna.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="mohammad shaya txt_th_a_007_mohammad_shaya.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_A_007_Mohammad_Shaya.png" alt="QR code for Mohammad Shaya" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Mohammad Shaya</h3>
+            <p class="qr-file">TXT_TH_A_007_Mohammad_Shaya.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_A_007_Mohammad_Shaya.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_A_007_Mohammad_Shaya.png" download="TXT_TH_A_007_Mohammad_Shaya.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="parth gupta txt_th_a_008_parth_gupta.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_A_008_Parth_Gupta.png" alt="QR code for Parth Gupta" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Parth Gupta</h3>
+            <p class="qr-file">TXT_TH_A_008_Parth_Gupta.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_A_008_Parth_Gupta.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_A_008_Parth_Gupta.png" download="TXT_TH_A_008_Parth_Gupta.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="ritturaj singh thakur txt_th_a_009_ritturaj_singh_thakur.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_A_009_Ritturaj_Singh_Thakur.png" alt="QR code for Ritturaj Singh Thakur" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Ritturaj Singh Thakur</h3>
+            <p class="qr-file">TXT_TH_A_009_Ritturaj_Singh_Thakur.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_A_009_Ritturaj_Singh_Thakur.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_A_009_Ritturaj_Singh_Thakur.png" download="TXT_TH_A_009_Ritturaj_Singh_Thakur.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="soumil kakar txt_th_a_010_soumil_kakar.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_A_010_Soumil_Kakar.png" alt="QR code for Soumil Kakar" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Soumil Kakar</h3>
+            <p class="qr-file">TXT_TH_A_010_Soumil_Kakar.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_A_010_Soumil_Kakar.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_A_010_Soumil_Kakar.png" download="TXT_TH_A_010_Soumil_Kakar.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="yatin txt_th_a_011_yatin.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_A_011_Yatin.png" alt="QR code for Yatin" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Yatin</h3>
+            <p class="qr-file">TXT_TH_A_011_Yatin.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_A_011_Yatin.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_A_011_Yatin.png" download="TXT_TH_A_011_Yatin.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="tanishq txt_th_a_01_tanishq.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_A_01_Tanishq.png" alt="QR code for Tanishq" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Tanishq</h3>
+            <p class="qr-file">TXT_TH_A_01_Tanishq.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_A_01_Tanishq.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_A_01_Tanishq.png" download="TXT_TH_A_01_Tanishq.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="aditya pathak txt_th_b_002_aditya_pathak.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_B_002_Aditya_Pathak.png" alt="QR code for Aditya Pathak" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Aditya Pathak</h3>
+            <p class="qr-file">TXT_TH_B_002_Aditya_Pathak.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_B_002_Aditya_Pathak.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_B_002_Aditya_Pathak.png" download="TXT_TH_B_002_Aditya_Pathak.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="anshi jindal txt_th_b_003_anshi_jindal.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_B_003_Anshi_Jindal.png" alt="QR code for Anshi Jindal" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Anshi Jindal</h3>
+            <p class="qr-file">TXT_TH_B_003_Anshi_Jindal.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_B_003_Anshi_Jindal.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_B_003_Anshi_Jindal.png" download="TXT_TH_B_003_Anshi_Jindal.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="shashwat khanduja txt_th_b_004_shashwat_khanduja.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_B_004_Shashwat_Khanduja.png" alt="QR code for Shashwat Khanduja" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Shashwat Khanduja</h3>
+            <p class="qr-file">TXT_TH_B_004_Shashwat_Khanduja.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_B_004_Shashwat_Khanduja.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_B_004_Shashwat_Khanduja.png" download="TXT_TH_B_004_Shashwat_Khanduja.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="shobhit jauhari txt_th_b_005_shobhit_jauhari.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_B_005_Shobhit_Jauhari.png" alt="QR code for Shobhit Jauhari" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Shobhit Jauhari</h3>
+            <p class="qr-file">TXT_TH_B_005_Shobhit_Jauhari.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_B_005_Shobhit_Jauhari.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_B_005_Shobhit_Jauhari.png" download="TXT_TH_B_005_Shobhit_Jauhari.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="shaurya kathi txt_th_b_006_shaurya_kathi.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_B_006_Shaurya_Kathi.png" alt="QR code for Shaurya Kathi" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Shaurya Kathi</h3>
+            <p class="qr-file">TXT_TH_B_006_Shaurya_Kathi.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_B_006_Shaurya_Kathi.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_B_006_Shaurya_Kathi.png" download="TXT_TH_B_006_Shaurya_Kathi.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="yogesh txt_th_b_01_yogesh.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_B_01_Yogesh.png" alt="QR code for Yogesh" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Yogesh</h3>
+            <p class="qr-file">TXT_TH_B_01_Yogesh.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_B_01_Yogesh.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_B_01_Yogesh.png" download="TXT_TH_B_01_Yogesh.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="abhay jha txt_th_d_002_abhay_jha.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_D_002_Abhay_Jha.png" alt="QR code for Abhay Jha" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Abhay Jha</h3>
+            <p class="qr-file">TXT_TH_D_002_Abhay_Jha.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_D_002_Abhay_Jha.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_D_002_Abhay_Jha.png" download="TXT_TH_D_002_Abhay_Jha.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="kanha txt_th_d_003_kanha.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_D_003_Kanha.png" alt="QR code for Kanha" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Kanha</h3>
+            <p class="qr-file">TXT_TH_D_003_Kanha.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_D_003_Kanha.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_D_003_Kanha.png" download="TXT_TH_D_003_Kanha.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="lavish txt_th_d_004_lavish.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_D_004_Lavish.png" alt="QR code for Lavish" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Lavish</h3>
+            <p class="qr-file">TXT_TH_D_004_Lavish.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_D_004_Lavish.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_D_004_Lavish.png" download="TXT_TH_D_004_Lavish.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="rudransh garg txt_th_d_005_rudransh_garg.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_D_005_Rudransh_Garg.png" alt="QR code for Rudransh Garg" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Rudransh Garg</h3>
+            <p class="qr-file">TXT_TH_D_005_Rudransh_Garg.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_D_005_Rudransh_Garg.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_D_005_Rudransh_Garg.png" download="TXT_TH_D_005_Rudransh_Garg.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="shivansh baweja txt_th_d_006_shivansh_baweja.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_D_006_Shivansh_Baweja.png" alt="QR code for Shivansh Baweja" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Shivansh Baweja</h3>
+            <p class="qr-file">TXT_TH_D_006_Shivansh_Baweja.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_D_006_Shivansh_Baweja.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_D_006_Shivansh_Baweja.png" download="TXT_TH_D_006_Shivansh_Baweja.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="soumyajit roy txt_th_d_007_soumyajit_roy.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_D_007_Soumyajit_Roy.png" alt="QR code for Soumyajit Roy" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Soumyajit Roy</h3>
+            <p class="qr-file">TXT_TH_D_007_Soumyajit_Roy.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_D_007_Soumyajit_Roy.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_D_007_Soumyajit_Roy.png" download="TXT_TH_D_007_Soumyajit_Roy.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="tanish kumar verma txt_th_d_008_tanish_kumar_verma.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_D_008_Tanish_Kumar_Verma.png" alt="QR code for Tanish Kumar Verma" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Tanish Kumar Verma</h3>
+            <p class="qr-file">TXT_TH_D_008_Tanish_Kumar_Verma.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_D_008_Tanish_Kumar_Verma.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_D_008_Tanish_Kumar_Verma.png" download="TXT_TH_D_008_Tanish_Kumar_Verma.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="akshat juneja txt_th_d_01_akshat_juneja.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_D_01_Akshat_Juneja.png" alt="QR code for Akshat Juneja" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Akshat Juneja</h3>
+            <p class="qr-file">TXT_TH_D_01_Akshat_Juneja.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_D_01_Akshat_Juneja.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_D_01_Akshat_Juneja.png" download="TXT_TH_D_01_Akshat_Juneja.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="agam pandey txt_th_f_002_agam_pandey.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_F_002_Agam_Pandey.png" alt="QR code for Agam Pandey" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Agam Pandey</h3>
+            <p class="qr-file">TXT_TH_F_002_Agam_Pandey.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_F_002_Agam_Pandey.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_F_002_Agam_Pandey.png" download="TXT_TH_F_002_Agam_Pandey.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="ansh kinra txt_th_f_003_ansh_kinra.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_F_003_Ansh_Kinra.png" alt="QR code for Ansh Kinra" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Ansh Kinra</h3>
+            <p class="qr-file">TXT_TH_F_003_Ansh_Kinra.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_F_003_Ansh_Kinra.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_F_003_Ansh_Kinra.png" download="TXT_TH_F_003_Ansh_Kinra.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="madhav vats txt_th_f_004_madhav_vats.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_F_004_Madhav_Vats.png" alt="QR code for Madhav Vats" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Madhav Vats</h3>
+            <p class="qr-file">TXT_TH_F_004_Madhav_Vats.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_F_004_Madhav_Vats.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_F_004_Madhav_Vats.png" download="TXT_TH_F_004_Madhav_Vats.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="priyanshu sharma txt_th_f_005_priyanshu_sharma.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_F_005_Priyanshu_Sharma.png" alt="QR code for Priyanshu Sharma" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Priyanshu Sharma</h3>
+            <p class="qr-file">TXT_TH_F_005_Priyanshu_Sharma.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_F_005_Priyanshu_Sharma.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_F_005_Priyanshu_Sharma.png" download="TXT_TH_F_005_Priyanshu_Sharma.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="tanishk lakhina txt_th_f_006_tanishk_lakhina.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_F_006_Tanishk_Lakhina.png" alt="QR code for Tanishk Lakhina" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Tanishk Lakhina</h3>
+            <p class="qr-file">TXT_TH_F_006_Tanishk_Lakhina.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_F_006_Tanishk_Lakhina.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_F_006_Tanishk_Lakhina.png" download="TXT_TH_F_006_Tanishk_Lakhina.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="tanvi nagar txt_th_f_007_tanvi_nagar.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_F_007_Tanvi_Nagar.png" alt="QR code for Tanvi Nagar" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Tanvi Nagar</h3>
+            <p class="qr-file">TXT_TH_F_007_Tanvi_Nagar.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_F_007_Tanvi_Nagar.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_F_007_Tanvi_Nagar.png" download="TXT_TH_F_007_Tanvi_Nagar.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="krishna goyal txt_th_f_008_krishna_goyal.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_F_008_Krishna_Goyal.png" alt="QR code for Krishna Goyal" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Krishna Goyal</h3>
+            <p class="qr-file">TXT_TH_F_008_Krishna_Goyal.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_F_008_Krishna_Goyal.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_F_008_Krishna_Goyal.png" download="TXT_TH_F_008_Krishna_Goyal.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="rishu txt_th_f_01_rishu.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_TH_F_01_Rishu.png" alt="QR code for Rishu" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Rishu</h3>
+            <p class="qr-file">TXT_TH_F_01_Rishu.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_TH_F_01_Rishu.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_TH_F_01_Rishu.png" download="TXT_TH_F_01_Rishu.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="yaniya txt_vice_president_yaniya.png">
+            <div class="qr-preview-box">
+                <img src="QRs/TXT_VICE_PRESIDENT_Yaniya.png" alt="QR code for Yaniya" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Yaniya</h3>
+            <p class="qr-file">TXT_VICE_PRESIDENT_Yaniya.png</p>
+            <div class="qr-actions">
+                <a href="Members/TXT_VICE_PRESIDENT_Yaniya.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/TXT_VICE_PRESIDENT_Yaniya.png" download="TXT_VICE_PRESIDENT_Yaniya.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+
+        <div class="qr-card" data-search="vikas malhotra vikas_malhotra.png">
+            <div class="qr-preview-box">
+                <img src="QRs/Vikas_Malhotra.png" alt="QR code for Vikas Malhotra" class="qr-image" loading="lazy">
+            </div>
+            <h3 class="qr-name">Vikas Malhotra</h3>
+            <p class="qr-file">Vikas_Malhotra.png</p>
+            <div class="qr-actions">
+                <a href="Members/Vikas_Malhotra.html" target="_blank" class="action-btn btn-view">View Profile</a>
+                <a href="QRs/Vikas_Malhotra.png" download="Vikas_Malhotra.png" class="action-btn btn-download">Download QR</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterQRs() {
+            var input = document.getElementById('searchInput').value.toLowerCase();
+            var cards = document.querySelectorAll('.qr-card');
+            cards.forEach(function(card) {
+                var search = card.getAttribute('data-search') || '';
+                if (search.indexOf(input) > -1) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
