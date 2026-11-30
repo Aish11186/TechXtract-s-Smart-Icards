@@ -104,6 +104,28 @@
             font-size: 0.85rem;
             color: #666666;
         }
+        .card-qr-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            margin-top: 10px;
+            padding: 4px 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #0284c7;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .card-qr-btn:hover {
+            background: #0284c7;
+            color: #ffffff;
+            border-color: #0284c7;
+        }
     </style>
 </head>
 <body>
@@ -111,11 +133,14 @@
         <h1>TechXtract Society</h1>
         <p class="subtitle">Member Directory</p>
         <div class="stats-bar">
-            <span class="stat-badge">Total Members: 118</span>
-            <span class="stat-badge">Departments: 9</span>
+            <span class="stat-badge">Total Members: 138</span>
+            <span class="stat-badge">Departments: 11</span>
         </div>
-        <div style="margin-top: 12px;">
-            <a href="qrs.html" style="color: #2563eb; font-weight: 600; font-size: 0.95rem; text-decoration: none;">View ID Card QR Code Directory &rarr;</a>
+                <div style="margin-top: 14px; margin-bottom: 6px;">
+            <a href="indexwithQRs.html" style="display: inline-flex; align-items: center; gap: 6px; background: #000000; color: #ffffff; padding: 10px 20px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: background 0.2s;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Click here to view the page with QRs &rarr;</span>
+            </a>
         </div>
     </header>
 
@@ -124,10 +149,41 @@
     </div>
 
     <div id="membersContainer">
+
+        <div class="team-section" data-team="Core Team">
+            <h2 class="team-title">Core Team (3)</h2>
+            <div class="grid">
+    
+                <a href="Members/TXT_PRESIDENT_HITESH_TYAGI.html" class="member-card" data-search="hitesh tyagi txt_president president core team">
+                    <div class="card-name">Hitesh Tyagi</div>
+                    <div class="card-dept">Core Team</div>
+                    <div class="card-pos">President</div>
+                </a>
+        
+                <a href="Members/TXT_VICE_PRESIDENT_Yaniya.html" class="member-card" data-search="yaniya txt_vice_president vice - president core team">
+                    <div class="card-name">Yaniya</div>
+                    <div class="card-dept">Core Team</div>
+                    <div class="card-pos">Vice - President</div>
+                </a>
+        
+                <a href="Members/TXT_GNRL_SECR_Sachin_Gautam.html" class="member-card" data-search="sachin gautam sachin gautham txt_gnrl_secr general secretary core team">
+                    <div class="card-name">Sachin Gautam</div>
+                    <div class="card-dept">Core Team</div>
+                    <div class="card-pos">General Secretary</div>
+                </a>
+        
+            </div>
+        </div>
+
         
         <div class="team-section" data-team="PR Team">
-            <h2 class="team-title">PR Team (21)</h2>
+            <h2 class="team-title">PR Team (22)</h2>
             <div class="grid">
+                <a href="Members/TXT_PR_0020_Shivam.html" class="member-card" data-search="shivam txt_pr_0020 member pr team">
+                    <div class="card-name">Shivam</div>
+                    <div class="card-dept">PR Team</div>
+                    <div class="card-pos">Member</div>
+                </a>
     
                 <a href="Members/TXT_PR_01_Devesh.html" class="member-card" data-search="devesh txt_pr_01 head pr team">
                     <div class="card-name">Devesh</div>
@@ -588,7 +644,7 @@
                     <div class="card-pos">Member</div>
                 </a>
         
-                <a href="Members/TXT_TH_007_Ishitya_Aggarwal.html" class="member-card" data-search="ishitya aggarwal txt_th_007 member technical team">
+                <a href="Members/TXT_TH_007_Ishitya_Aggarwal.html" class="member-card" data-search="ishitya aggarwal ishitva aggarwal txt_th_007 member technical team">
                     <div class="card-name">Ishitya Aggarwal</div>
                     <div class="card-dept">Technical Team</div>
                     <div class="card-pos">Member</div>
@@ -889,6 +945,93 @@
             </div>
         </div>
     
+
+        <div class="team-section" data-team="Previous Batch">
+            <h2 class="team-title">Previous Batch (16)</h2>
+            <div class="grid">
+
+                <a href="Members/Hari_Shankar.html" class="member-card" data-search="hari shankar operations previous batch">
+                    <div class="card-name">Hari Shankar</div>
+                    <div class="card-dept">Previous Batch (Operations)</div>
+                    <div class="card-pos">Previous Batch</div>
+                </a>
+                <a href="Members/Kaif.html" class="member-card" data-search="kaif operations previous batch">
+                    <div class="card-name">Kaif</div>
+                    <div class="card-dept">Previous Batch (Operations)</div>
+                    <div class="card-pos">Previous Batch</div>
+                </a>
+                <a href="Members/Md_Faiz_Ashraf.html" class="member-card" data-search="md faiz ashraf operations previous batch">
+                    <div class="card-name">Md Faiz Ashraf</div>
+                    <div class="card-dept">Previous Batch (Operations)</div>
+                    <div class="card-pos">Previous Batch</div>
+                </a>
+                <a href="Members/Aayush_Awasthi.html" class="member-card" data-search="aayush awasthi public relations previous batch">
+                    <div class="card-name">Aayush Awasthi</div>
+                    <div class="card-dept">Previous Batch (Public Relations)</div>
+                    <div class="card-pos">Previous Batch</div>
+                </a>
+                <a href="Members/Alok_Kumar.html" class="member-card" data-search="alok kumar public relations previous batch">
+                    <div class="card-name">Alok Kumar</div>
+                    <div class="card-dept">Previous Batch (Public Relations)</div>
+                    <div class="card-pos">Previous Batch</div>
+                </a>
+                <a href="Members/Bhoomika_Singla.html" class="member-card" data-search="bhoomika singla public relations previous batch">
+                    <div class="card-name">Bhoomika Singla</div>
+                    <div class="card-dept">Previous Batch (Public Relations)</div>
+                    <div class="card-pos">Previous Batch</div>
+                </a>
+                <a href="Members/Madhur_Sharma.html" class="member-card" data-search="madhur sharma public relations previous batch">
+                    <div class="card-name">Madhur Sharma</div>
+                    <div class="card-dept">Previous Batch (Public Relations)</div>
+                    <div class="card-pos">Previous Batch</div>
+                </a>
+                <a href="Members/Mohit_Kumar.html" class="member-card" data-search="mohit kumar public relations previous batch">
+                    <div class="card-name">Mohit Kumar</div>
+                    <div class="card-dept">Previous Batch (Public Relations)</div>
+                    <div class="card-pos">Previous Batch</div>
+                </a>
+                <a href="Members/Prateek_Singh.html" class="member-card" data-search="prateek singh public relations previous batch">
+                    <div class="card-name">Prateek Singh</div>
+                    <div class="card-dept">Previous Batch (Public Relations)</div>
+                    <div class="card-pos">Previous Batch</div>
+                </a>
+                <a href="Members/Priyanshu_Gautam.html" class="member-card" data-search="priyanshu gautam public relations previous batch">
+                    <div class="card-name">Priyanshu Gautam</div>
+                    <div class="card-dept">Previous Batch (Public Relations)</div>
+                    <div class="card-pos">Previous Batch</div>
+                </a>
+                <a href="Members/Shubham_Raj.html" class="member-card" data-search="shubham raj public relations previous batch">
+                    <div class="card-name">Shubham Raj</div>
+                    <div class="card-dept">Previous Batch (Public Relations)</div>
+                    <div class="card-pos">Previous Batch</div>
+                </a>
+                <a href="Members/Smarth_Chhabra.html" class="member-card" data-search="smarth chhabra public relations previous batch">
+                    <div class="card-name">Smarth Chhabra</div>
+                    <div class="card-dept">Previous Batch (Public Relations)</div>
+                    <div class="card-pos">Previous Batch</div>
+                </a>
+                <a href="Members/Mudit_Rawat.html" class="member-card" data-search="mudit rawat social media previous batch">
+                    <div class="card-name">Mudit Rawat</div>
+                    <div class="card-dept">Previous Batch (Social Media)</div>
+                    <div class="card-pos">Previous Batch</div>
+                </a>
+                <a href="Members/Dishant_Bajaj.html" class="member-card" data-search="dishant bajaj technical previous batch">
+                    <div class="card-name">Dishant Bajaj</div>
+                    <div class="card-dept">Previous Batch (Technical)</div>
+                    <div class="card-pos">Previous Batch</div>
+                </a>
+                <a href="Members/Harshit.html" class="member-card" data-search="harshit technical previous batch">
+                    <div class="card-name">Harshit</div>
+                    <div class="card-dept">Previous Batch (Technical)</div>
+                    <div class="card-pos">Previous Batch</div>
+                </a>
+                <a href="Members/Kshitiz_Jain.html" class="member-card" data-search="kshitiz jain technical previous batch">
+                    <div class="card-name">Kshitiz Jain</div>
+                    <div class="card-dept">Previous Batch (Technical)</div>
+                    <div class="card-pos">Previous Batch</div>
+                </a>
+            </div>
+        </div>
     </div>
 
     <script>
